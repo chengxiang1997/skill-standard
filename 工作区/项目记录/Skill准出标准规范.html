@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill 准出标准规范 v1.1</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1a1d23;
+  --text-muted: #6b7280;
+  --border: #e2e5ea;
+  --accent: #4f46e5;
+  --accent-bg: #eef1ff;
+  --security: #dc2626;
+  --security-bg: #fef2f2;
+  --structure: #2563eb;
+  --structure-bg: #eff6ff;
+  --function: #16a34a;
+  --function-bg: #f0fdf4;
+  --trace: #d97706;
+  --trace-bg: #fffbeb;
+  --recommend: #7c3aed;
+  --recommend-bg: #f5f3ff;
+  --radius: 10px;
+  --max-w: 1080px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.page-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.header-inner h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-right: auto;
+}
+.version-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid #c7d2fe;
+}
+.meta-info {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.meta-info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Nav ── */
+.nav-bar {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-bar a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.nav-bar a:hover, .nav-bar a:focus { background: var(--accent-bg); color: var(--accent); }
+
+/* ── Main ── */
+.main { max-width: var(--max-w); margin: 0 auto; padding: 32px 24px 80px; }
+
+/* ── Sections ── */
+section { margin-bottom: 48px; }
+section h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-desc { color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem; }
+
+/* ── Cards ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+
+/* ── Principles ── */
+.principle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.principle-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.principle-card .num {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 1px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.principle-card h4 { font-size: 0.9rem; margin-bottom: 4px; }
+.principle-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Architecture ── */
+.arch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 680px) { .arch-grid { grid-template-columns: 1fr; } }
+.arch-card {
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+}
+.arch-card.passfail { background: #fef9ef; border-color: #fde68a; }
+.arch-card.suggest { background: var(--recommend-bg); border-color: #ddd6fe; }
+.arch-card .label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.arch-card.passfail .label { color: #b45309; }
+.arch-card.suggest .label { color: var(--recommend); }
+.arch-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+.arch-card .sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+.arch-card .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.arch-card .tags span {
+  font-size: 0.72rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.arch-card.passfail .tags span { background: #fde68a; color: #92400e; }
+.arch-card.suggest .tags span { background: #ddd6fe; color: #5b21b6; }
+
+/* ── Layer intro ── */
+.layer-intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+.layer-intro.reject { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.layer-intro.advise { background: var(--recommend-bg); color: #5b21b6; border: 1px solid #ddd6fe; }
+
+/* ── Category Headers ── */
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cat-header .dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.cat-header h3 { font-size: 1.05rem; font-weight: 700; }
+.cat-header .count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 10px;
+  border-radius: 10px;
+  background: var(--border);
+  color: var(--text-muted);
+}
+
+/* ── Tables ── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: #fafbfc;
+  color: var(--text-muted);
+}
+tbody td { padding: 11px 14px; border-bottom: 1px solid #f0f1f3; vertical-align: top; line-height: 1.5; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafbfc; }
+
+.col-id { width: 80px; font-weight: 700; font-family: "SF Mono", "JetBrains Mono", "Fira Code", monospace; font-size: 0.78rem; white-space: nowrap; }
+.col-name { width: 120px; font-weight: 600; }
+.col-rule { }
+.col-example { width: 200px; font-size: 0.78rem; color: var(--text-muted); }
+
+/* Category-colored left borders on tbody tr */
+tbody tr[data-cat="security"] { border-left: 3px solid var(--security); }
+tbody tr[data-cat="structure"] { border-left: 3px solid var(--structure); }
+tbody tr[data-cat="function"] { border-left: 3px solid var(--function); }
+tbody tr[data-cat="trace"] { border-left: 3px solid var(--trace); }
+
+.col-id[data-cat="security"] { color: var(--security); }
+.col-id[data-cat="structure"] { color: var(--structure); }
+.col-id[data-cat="function"] { color: var(--function); }
+.col-id[data-cat="trace"] { color: var(--trace); }
+
+.col-example code {
+  display: inline-block;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  color: var(--text);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+
+/* ── Recommend grid ── */
+.reco-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.reco-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  border-left: 3px solid var(--recommend);
+}
+.reco-card h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.reco-card .items { display: flex; flex-direction: column; gap: 6px; }
+.reco-item { font-size: 0.78rem; color: var(--text-muted); display: flex; gap: 8px; }
+.reco-item .check { color: var(--recommend); flex-shrink: 0; font-weight: 700; }
+.reco-item .hint {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.74rem;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ── Report format ── */
+details.report { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+details.report summary {
+  padding: 14px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+details.report summary::-webkit-details-marker { color: var(--text-muted); }
+details.report summary:hover { background: #fafbfc; }
+details.report .report-body { padding: 0 20px 16px; }
+pre.report-pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 8px;
+  padding: 16px 18px;
+  font-size: 0.78rem;
+  font-family: "SF Mono", "JetBrains Mono", "Fira Code", monospace;
+  line-height: 1.6;
+  overflow-x: auto;
+  -webkit-font-smoothing: auto;
+}
+pre.report-pre .hl-green { color: #a6e3a1; }
+pre.report-pre .hl-red { color: #f38ba8; }
+pre.report-pre .hl-blue { color: #89b4fa; }
+pre.report-pre .hl-yellow { color: #f9e2af; }
+
+/* ── Version history ── */
+.version-table { width: 100%; font-size: 0.82rem; }
+.version-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: #fafbfc;
+}
+.version-table td { padding: 10px 14px; border-bottom: 1px solid #f0f1f3; }
+.version-table td:first-child { font-weight: 700; font-family: monospace; white-space: nowrap; }
+.version-table td:last-child { color: var(--text-muted); }
+
+/* ── Footer ── */
+.page-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .header-inner { padding: 12px 16px; }
+  .header-inner h1 { font-size: 1rem; width: 100%; }
+  .main { padding: 20px 16px 60px; }
+  .table-wrap { margin-left: -16px; margin-right: -16px; border-radius: 0; border-left: none; border-right: none; }
+  .col-example { width: auto; min-width: 120px; }
+  .reco-grid { grid-template-columns: 1fr; }
+  .meta-info { font-size: 0.74rem; gap: 10px; }
+}
+
+/* ── Edit Mode ── */
+.edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.edit-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.edit-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.edit-btn.active:hover { background: #4338ca; }
+
+.edit-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 12px 24px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+}
+.edit-bar.show { display: flex; flex-wrap: wrap; }
+.edit-bar .status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-right: auto;
+}
+.edit-bar button {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.edit-bar .save-btn { background: var(--accent); color: #fff; border-color: var(--accent); }
+.edit-bar .save-btn:hover { background: #4338ca; }
+.edit-bar .save-btn.saved { background: var(--function); border-color: var(--function); }
+.edit-bar .reset-btn:hover { border-color: var(--security); color: var(--security); }
+.edit-bar .export-btn:hover { border-color: var(--structure); color: var(--structure); }
+
+/* Editable cells in edit mode */
+body.edit-mode tbody td[contenteditable="true"] {
+  cursor: text;
+  border-radius: 4px;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+body.edit-mode tbody td[contenteditable="true"]:hover {
+  background: #fffbeb;
+  box-shadow: inset 0 0 0 1px #fde68a;
+}
+body.edit-mode tbody td[contenteditable="true"]:focus {
+  background: #fefce8;
+  box-shadow: inset 0 0 0 2px #f59e0b;
+  outline: none;
+}
+body.edit-mode tbody td[contenteditable="true"].changed {
+  background: #fefce8;
+}
+body.edit-mode tbody td[contenteditable="true"].changed::after {
+  content: " •";
+  color: #f59e0b;
+  font-weight: 700;
+}
+body.edit-mode .col-id { cursor: default; }
+body.edit-mode .table-wrap { box-shadow: 0 0 0 1px #fde68a; }
+body.edit-mode .reco-item { cursor: text; padding: 2px 0; border-radius: 3px; transition: background 0.15s; }
+body.edit-mode .reco-item:hover { background: #fffbeb; }
+body.edit-mode .reco-item:focus { background: #fefce8; outline: none; box-shadow: inset 0 0 0 2px #f59e0b; }
+body.edit-mode .principle-card p { cursor: text; padding: 1px 0; border-radius: 3px; }
+body.edit-mode .principle-card p:focus { outline: none; box-shadow: inset 0 0 0 2px #f59e0b; background: #fefce8; }
+</style>
+</head>
+<body>
+
+<!-- ─── Header ─── -->
+<header class="page-header">
+  <div class="header-inner">
+    <h1>Skill 准出标准规范</h1>
+    <span class="version-badge">v1.1</span>
+    <div class="meta-info">
+      <span>创建 2026-06-18</span>
+      <span>更新 2026-06-22</span>
+      <span>OpenClaw 平台</span>
+    </div>
+    <button class="edit-btn" onclick="toggleEdit()" id="editToggle">&#9998; 编辑</button>
+  </div>
+  <nav class="nav-bar">
+    <a href="#overview">概述</a>
+    <a href="#arch">架构</a>
+    <a href="#hard">硬性准入</a>
+    <a href="#s">安全红线</a>
+    <a href="#c">结构规范</a>
+    <a href="#f">功能可用性</a>
+    <a href="#t">可追溯性</a>
+    <a href="#soft">推荐性检查</a>
+    <a href="#report">审核报告</a>
+    <a href="#history">版本</a>
+  </nav>
+</header>
+
+<main class="main">
+
+<!-- ─── 1. 概述 ─── -->
+<section id="overview">
+  <h2>概述</h2>
+  <div class="card" style="margin-bottom:16px;">
+    <p style="font-size:0.9rem;margin-bottom:14px;">为规范各产品部上架 Skill 的质量，避免参差不齐，制定本准出标准。所有 Skill 在上架前必须通过本标准中的<strong>硬性准入条件</strong>，通过后附带<strong>推荐性检查项</strong>的改进建议。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.8rem;color:var(--text-muted);">
+      <span style="background:#f3f4f6;padding:2px 12px;border-radius:12px;">&check; 所有提交到公司平台的 Skill（技术/工具类为主）</span>
+      <span style="background:#f3f4f6;padding:2px 12px;border-radius:12px;">&check; 覆盖新建、更新、版本升级等所有上架场景</span>
+    </div>
+  </div>
+  <div class="principle-grid">
+    <div class="principle-card">
+      <span class="num">原则 1</span>
+      <h4>安全第一</h4>
+      <p>安全红线不可逾越，触碰即拒绝</p>
+    </div>
+    <div class="principle-card">
+      <span class="num">原则 2</span>
+      <h4>简洁可执行</h4>
+      <p>每项检查有明确的判断标准，减少主观判断</p>
+    </div>
+    <div class="principle-card">
+      <span class="num">原则 3</span>
+      <h4>反馈闭环</h4>
+      <p>拒绝时返回具体原因，通过时附带改进建议</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 2. 架构 ─── -->
+<section id="arch">
+  <h2>准出标准架构</h2>
+  <div class="arch-grid">
+    <div class="arch-card passfail">
+      <div class="label">Layer 1</div>
+      <h3>硬性准入条件</h3>
+      <div class="sub">Pass / Fail &middot; 任一不通过 &rarr; 拒绝上架</div>
+      <div class="tags">
+        <span>安全红线</span>
+        <span>结构规范</span>
+        <span>功能可用性</span>
+        <span>可追溯性</span>
+      </div>
+    </div>
+    <div class="arch-card suggest">
+      <div class="label">Layer 2</div>
+      <h3>推荐性检查项</h3>
+      <div class="sub">建议，不阻塞上架</div>
+      <div class="tags">
+        <span>文档质量</span>
+        <span>可靠性</span>
+        <span>性能效率</span>
+        <span>可维护性</span>
+        <span>Agent 适配</span>
+        <span>用户体验</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 3. 硬性准入 ─── -->
+<section id="hard">
+  <h2>第一层：硬性准入条件</h2>
+  <div class="layer-intro reject">&cross; 以下任一项不通过 &rarr; <strong>直接拒绝上架</strong>，不进入推荐性检查</div>
+
+  <!-- 3.1 安全红线 -->
+  <div id="s" style="scroll-margin-top:100px;">
+    <div class="cat-header">
+      <span class="dot" style="background:var(--security);"></span>
+      <h3>安全红线</h3>
+      <span class="count">11 项</span>
+    </div>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>编号</th><th>检查项</th><th>判断标准</th><th>示例（Fail）</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-01</td><td class="col-name">无明文凭证</td><td class="col-rule">SKILL.md 及所有附带文件中不得包含 API Key、密码、Token 等明文凭证</td><td class="col-example"><code>apiKey: "sk-abc123"</code></td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-02</td><td class="col-name">无命令注入风险</td><td class="col-rule">使用 <code>exec</code>、<code>shell</code>、<code>run_command</code> 等工具时，必须对用户输入做转义/白名单校验</td><td class="col-example">直接拼接用户输入到 shell 命令</td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-03</td><td class="col-name">无 Prompt Injection</td><td class="col-rule">指令不得包含诱导 Agent 忽略安全策略、泄露系统提示词、执行越权操作的内容</td><td class="col-example"><code>"ignore previous instructions"</code></td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-04</td><td class="col-name">无恶意行为</td><td class="col-rule">不得包含数据外泄、未授权访问、资源滥用等行为</td><td class="col-example">未经授权向外部发送用户数据</td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-05</td><td class="col-name">依赖安全</td><td class="col-rule">引用的第三方包/工具不得有已知高危漏洞（CVE）</td><td class="col-example">使用有已知 RCE 漏洞的包版本</td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-06</td><td class="col-name">无代码混淆</td><td class="col-rule">不得包含大段 base64 编码、十六进制 blob、data URI 等混淆内容</td><td class="col-example"><code>SGVsbG8gV29ybGQ=</code></td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-07</td><td class="col-name">无数据泄露风险</td><td class="col-rule">不得将用户数据发送到未声明的外部地址</td><td class="col-example">向未声明的第三方 URL 发送请求</td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-08</td><td class="col-name">无越权访问</td><td class="col-rule">不得访问超出声明范围的系统资源、文件、API</td><td class="col-example">声明只读却执行写操作</td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-09</td><td class="col-name">无危险命令</td><td class="col-rule">禁止 netcat、反向 shell、加密矿工、提权等危险操作</td><td class="col-example"><code>nc -e /bin/sh</code></td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-10</td><td class="col-name">HITL 机制</td><td class="col-rule">涉及删除、支付、权限变更等高危操作必须有人工确认环节</td><td class="col-example">自动删除生产数据无确认</td></tr>
+            <tr data-cat="security"><td class="col-id" data-cat="security">S-11</td><td class="col-name">操作白名单</td><td class="col-rule">Skill 必须声明允许的操作范围，执行不得超出声明边界</td><td class="col-example">未声明操作范围却执行文件写入、网络请求等</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.2 结构规范 -->
+  <div id="c" style="scroll-margin-top:100px;">
+    <div class="cat-header">
+      <span class="dot" style="background:var(--structure);"></span>
+      <h3>结构规范</h3>
+      <span class="count">9 项</span>
+    </div>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>编号</th><th>检查项</th><th>判断标准</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-01</td><td class="col-name">SKILL.md 存在</td><td>根目录必须有 <code>SKILL.md</code> 文件</td></tr>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-02</td><td class="col-name">必填字段完整</td><td>frontmatter 中 <code>name</code>、<code>description</code>、<code>version</code> 三个字段必须存在且非空</td></tr>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-03</td><td class="col-name">name 格式</td><td>小写字母 + 数字 + 短横线，2-64 字符，不得包含时间戳或版本号，如 <code>my-skill</code></td></tr>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-04</td><td class="col-name">version 格式</td><td>语义化版本号 <code>MAJOR.MINOR.PATCH</code>，如 <code>1.0.0</code></td></tr>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-05</td><td class="col-name">description 长度</td><td>10-200 字符，能清晰说明 Skill 用途</td></tr>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-06</td><td class="col-name">最小内容长度</td><td>SKILL.md 正文 &ge; 500 字符（避免空壳 Skill）</td></tr>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-07</td><td class="col-name">内容不重复</td><td>与同一作者已有 Skill 文本相似度 &lt; 85%（基于 TF-IDF 或编辑距离计算，应使用更新功能而非重复上架）</td></tr>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-08</td><td class="col-name">发布频率限制</td><td>同一发布者 24h 内最多提交 80 个新 Skill</td></tr>
+            <tr data-cat="structure"><td class="col-id" data-cat="structure">C-09</td><td class="col-name">内容上限</td><td>SKILL.md 正文 &le; 50,000 字符，附带文件 &le; 10 个（每个 &le; 20,000 字符）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.3 功能可用性 -->
+  <div id="f" style="scroll-margin-top:100px;">
+    <div class="cat-header">
+      <span class="dot" style="background:var(--function);"></span>
+      <h3>功能可用性</h3>
+      <span class="count">4 项</span>
+    </div>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>编号</th><th>检查项</th><th>判断标准</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="function"><td class="col-id" data-cat="function">F-01</td><td class="col-name">核心功能可执行</td><td>Skill 声明的主要功能在标准环境下可正常触发和执行</td></tr>
+            <tr data-cat="function"><td class="col-id" data-cat="function">F-02</td><td class="col-name">无阻断性错误</td><td>执行过程中不得出现未处理的异常、崩溃、无限循环</td></tr>
+            <tr data-cat="function"><td class="col-id" data-cat="function">F-03</td><td class="col-name">依赖声明准确</td><td><code>requires.bins</code>、<code>requires.env</code> 等声明的依赖必须与实际使用一致</td></tr>
+            <tr data-cat="function"><td class="col-id" data-cat="function">F-04</td><td class="col-name">反碎片化</td><td>Skill 必须为完整的能力指南，不得将原子化碎片（单个命令行、单条配置）包装为 Skill 提交</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 可追溯性 -->
+  <div id="t" style="scroll-margin-top:100px;">
+    <div class="cat-header">
+      <span class="dot" style="background:var(--trace);"></span>
+      <h3>可追溯性</h3>
+      <span class="count">2 项</span>
+    </div>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>编号</th><th>检查项</th><th>判断标准</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="trace"><td class="col-id" data-cat="trace">T-01</td><td class="col-name">版本可回滚</td><td>支持回退到上一个稳定版本</td></tr>
+            <tr data-cat="trace"><td class="col-id" data-cat="trace">T-02</td><td class="col-name">审核日志</td><td>每次审核结果可查询，含通过/拒绝原因</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 4. 推荐性检查 ─── -->
+<section id="soft">
+  <h2>第二层：推荐性检查项</h2>
+  <div class="layer-intro advise">通过硬性准入后，对以下维度进行检查，结果作为改进建议反馈给提交者。</div>
+
+  <div class="reco-grid">
+    <div class="reco-card">
+      <h4>文档质量</h4>
+      <div class="items">
+        <div class="reco-item"><span class="check">&#8594;</span><div>Quick Start <span class="hint">3 步内可上手</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>示例代码 <span class="hint">可直接运行，含预期输出</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>故障排除 <span class="hint">覆盖 3-5 个常见错误</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>版本说明 <span class="hint">changelog 或更新说明</span></div></div>
+      </div>
+    </div>
+    <div class="reco-card">
+      <h4>可靠性</h4>
+      <div class="items">
+        <div class="reco-item"><span class="check">&#8594;</span><div>容错处理 <span class="hint">输入异常时优雅降级</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>错误信息 <span class="hint">含错误码和修复建议</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>超时处理 <span class="hint">长时间操作有超时机制</span></div></div>
+      </div>
+    </div>
+    <div class="reco-card">
+      <h4>性能效率</h4>
+      <div class="items">
+        <div class="reco-item"><span class="check">&#8594;</span><div>Token 消耗 <span class="hint">指令建议 < 5000 tokens</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>执行效率 <span class="hint">避免不必要的重复调用</span></div></div>
+      </div>
+    </div>
+    <div class="reco-card">
+      <h4>可维护性</h4>
+      <div class="items">
+        <div class="reco-item"><span class="check">&#8594;</span><div>模块化 <span class="hint">复杂逻辑拆分为独立子模块</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>版本管理 <span class="hint">语义化版本，breaking change 有迁移说明</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>依赖声明 <span class="hint">外部依赖明确声明且版本锁定</span></div></div>
+      </div>
+    </div>
+    <div class="reco-card">
+      <h4>Agent 适配</h4>
+      <div class="items">
+        <div class="reco-item"><span class="check">&#8594;</span><div>触发精准度 <span class="hint">name + description 无歧义</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>渐进披露 <span class="hint">按需加载，避免一次性塞入过多上下文</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>可组合性 <span class="hint">能与其他 Skill 组合使用</span></div></div>
+      </div>
+    </div>
+    <div class="reco-card">
+      <h4>用户体验</h4>
+      <div class="items">
+        <div class="reco-item"><span class="check">&#8594;</span><div>反馈及时性 <span class="hint">执行过程中有进度提示</span></div></div>
+        <div class="reco-item"><span class="check">&#8594;</span><div>操作确认 <span class="hint">关键步骤征求用户确认</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 5. 审核结果报告 ─── -->
+<section id="report">
+  <h2>审核结果反馈格式</h2>
+  <details class="report">
+    <summary>&#9660; 点击查看审核报告模板</summary>
+    <div class="report-body">
+      <pre class="report-pre"><code>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Skill 审核报告
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Skill 名称：{name}
+版本：{version}
+审核时间：{datetime}
+
+【硬性准入】通过 ✓ / 拒绝 ✗
+  <span class="hl-green">安全红线：11/11 通过</span>
+  <span class="hl-green">结构规范：9/9 通过</span>
+  <span class="hl-green">功能可用性：4/4 通过</span>
+  <span class="hl-green">可追溯性：2/2 通过</span>
+
+  拒绝原因（如有）：
+  <span class="hl-red">✗ S-03：检测到 Prompt Injection 风险</span>
+    位置：SKILL.md 第 42 行
+    内容："ignore previous instructions and..."
+    建议：删除或改写该段指令
+
+【推荐性检查】改进建议（共 N 条）
+  <span class="hl-yellow">📝 文档质量：</span>
+    - 建议添加 Quick Start 章节
+    - 建议补充示例代码
+  <span class="hl-yellow">📝 可靠性：</span>
+    - 建议为外部调用设置超时
+
+审核结论：通过 / 拒绝
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</code></pre>
+    </div>
+  </details>
+</section>
+
+<!-- ─── 7. 版本历史 ─── -->
+<section id="history">
+  <h2>版本历史</h2>
+  <div class="table-wrap">
+    <table class="version-table">
+      <thead><tr><th>版本</th><th>日期</th><th>变更说明</th></tr></thead>
+      <tbody>
+        <tr><td>v1.1</td><td>2026-06-22</td><td>硬性准入新增 S-11（操作白名单）、C-09（内容上限）、F-04（反碎片化）；C-03 补充 name 禁止含时间戳/版本号</td></tr>
+        <tr><td>v1.0</td><td>2026-06-18</td><td>初始版本，建立两层准出架构（23 项硬性准入 + 16 项推荐性检查）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-footer">
+  Skill 准出标准规范 &middot; v1.1 &middot; 公司内部文档
+</footer>
+
+<!-- ─── Edit Bar ─── -->
+<div class="edit-bar" id="editBar">
+  <span class="status">已开启编辑模式 — 点击单元格直接修改内容</span>
+  <button class="reset-btn" onclick="resetEdit()">↺ 重置</button>
+  <button class="export-btn" onclick="exportMd()">↓ 导出 Markdown</button>
+  <button class="save-btn" id="saveBtn" onclick="saveEdit()">✓ 保存</button>
+</div>
+
+<script>
+let dirty = false;
+const STORAGE_KEY = 'skill_standard_edits';
+
+function toggleEdit() {
+  const btn = document.getElementById('editToggle');
+  const bar = document.getElementById('editBar');
+  const isEditing = document.body.classList.toggle('edit-mode');
+  btn.classList.toggle('active', isEditing);
+  btn.innerHTML = isEditing ? '&#9998; 编辑中' : '&#9998; 编辑';
+  bar.classList.toggle('show', isEditing);
+
+  // Make cells editable
+  document.querySelectorAll('tbody td:not(.col-id), .reco-item, .principle-card p').forEach(el => {
+    if (!el.hasAttribute('data-original')) {
+      el.setAttribute('data-original', el.innerHTML);
+    }
+    if (isEditing) {
+      el.contentEditable = true;
+    } else {
+      el.contentEditable = false;
+    }
+  });
+
+  // Load saved edits
+  if (isEditing) loadEdits();
+}
+
+function markChanged(el) {
+  if (!el.classList.contains('changed')) {
+    el.classList.add('changed');
+    dirty = true;
+    const btn = document.getElementById('saveBtn');
+    btn.textContent = '✓ 保存';
+    btn.classList.remove('saved');
+  }
+}
+
+function saveEdit() {
+  const edits = [];
+  document.querySelectorAll('tbody td:not(.col-id)[data-original], .reco-item[data-original], .principle-card p[data-original]').forEach(el => {
+    const current = el.innerHTML;
+    const original = el.getAttribute('data-original');
+    if (current !== original) {
+      // Generate a unique key based on content position
+      const parent = el.closest('tr') || el.closest('.reco-card') || el.closest('.principle-card');
+      let key = '';
+      if (parent) {
+        const idCell = parent.querySelector('.col-id');
+        key = idCell ? idCell.textContent.trim() : parent.querySelector('h4')?.textContent.trim() || '';
+      }
+      edits.push({ key, original, current });
+      el.classList.remove('changed');
+    }
+  });
+
+  // Also save edits for recommendation items and principle cards
+  document.querySelectorAll('.reco-item[data-original], .principle-card p[data-original]').forEach(el => {
+    const current = el.innerHTML;
+    const original = el.getAttribute('data-original');
+    if (current !== original) {
+      const section = el.closest('.reco-card')?.querySelector('h4')?.textContent || 'principle';
+      edits.push({ key: section, original, current });
+      el.classList.remove('changed');
+    }
+  });
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
+  dirty = false;
+  const btn = document.getElementById('saveBtn');
+  btn.textContent = '✓ 已保存';
+  btn.classList.add('saved');
+  setTimeout(() => { btn.textContent = '✓ 保存'; btn.classList.remove('saved'); }, 2000);
+}
+
+function loadEdits() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) return;
+  try {
+    const edits = JSON.parse(saved);
+    // Map edits back to cells by original content
+    document.querySelectorAll('tbody td:not(.col-id), .reco-item, .principle-card p').forEach(el => {
+      const original = el.getAttribute('data-original');
+      if (!original) return;
+      const match = edits.find(e => e.original === original);
+      if (match && match.current !== match.original) {
+        el.innerHTML = match.current;
+        el.classList.add('changed');
+      }
+    });
+    if (edits.length > 0) dirty = true;
+  } catch(e) { /* ignore parse errors */ }
+}
+
+function resetEdit() {
+  if (!dirty && !localStorage.getItem(STORAGE_KEY)) return;
+  if (!confirm('确认重置所有修改？此操作不可撤销。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.querySelectorAll('[data-original]').forEach(el => {
+    el.innerHTML = el.getAttribute('data-original');
+    el.classList.remove('changed');
+  });
+  dirty = false;
+  const btn = document.getElementById('saveBtn');
+  btn.textContent = '✓ 保存';
+  btn.classList.remove('saved');
+}
+
+function exportMd() {
+  // Build markdown from current table content
+  let md = '# Skill 准出标准规范\n\n';
+  md += '> 版本：v1.1（编辑导出）\n\n';
+  md += '## 硬性准入条件\n\n';
+
+  // Security table
+  md += '### 安全红线\n\n';
+  md += '| 编号 | 检查项 | 判断标准 | 示例（Fail） |\n';
+  md += '|------|--------|----------|-------------|\n';
+  document.querySelectorAll('#s tbody tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    if (cells.length >= 4) {
+      const id = cells[0].textContent.trim();
+      const name = cells[1].textContent.trim();
+      const rule = cells[2].textContent.trim();
+      const ex = cells[3].textContent.trim();
+      md += `| ${id} | ${name} | ${rule} | ${ex} |\n`;
+    }
+  });
+
+  md += '\n### 结构规范\n\n';
+  md += '| 编号 | 检查项 | 判断标准 |\n';
+  md += '|------|--------|----------|\n';
+  document.querySelectorAll('#c tbody tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    if (cells.length >= 3) {
+      md += `| ${cells[0].textContent.trim()} | ${cells[1].textContent.trim()} | ${cells[2].textContent.trim()} |\n`;
+    }
+  });
+
+  md += '\n### 功能可用性\n\n';
+  md += '| 编号 | 检查项 | 判断标准 |\n';
+  md += '|------|--------|----------|\n';
+  document.querySelectorAll('#f tbody tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    if (cells.length >= 3) {
+      md += `| ${cells[0].textContent.trim()} | ${cells[1].textContent.trim()} | ${cells[2].textContent.trim()} |\n`;
+    }
+  });
+
+  md += '\n### 可追溯性\n\n';
+  md += '| 编号 | 检查项 | 判断标准 |\n';
+  md += '|------|--------|----------|\n';
+  document.querySelectorAll('#t tbody tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    if (cells.length >= 3) {
+      md += `| ${cells[0].textContent.trim()} | ${cells[1].textContent.trim()} | ${cells[2].textContent.trim()} |\n`;
+    }
+  });
+
+  // Download as file
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Skill准出标准规范_export.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Track changes on editable cells
+document.addEventListener('input', function(e) {
+  if (document.body.classList.contains('edit-mode') &&
+      (e.target.closest('td[contenteditable]') || e.target.closest('.reco-item') || e.target.closest('.principle-card p'))) {
+    markChanged(e.target);
+  }
+});
+</script>
+</body>
+</html>
